@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VetClinicMobile.MainPage"
+             Title="Programările Mele">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Clicked="OnAddClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*, Auto" Padding="10">
+
+        <CollectionView x:Name="AppointmentList"
+                Grid.Row="0"
+                SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" BorderColor="Gray">
+                        <Grid ColumnDefinitions="*, Auto">
+
+                            <StackLayout Grid.Column="0">
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnItemTapped" 
+                                                  CommandParameter="{Binding .}" />
+                                </StackLayout.GestureRecognizers>
+
+                                <Label Text="{Binding Diagnosis}" FontAttributes="Bold" FontSize="18"/>
+                                <Label Text="{Binding Date}" TextColor="Blue"/>
+                            </StackLayout>
+
+                            <Button Text="Sterge"
+                            Grid.Column="1"
+                            BackgroundColor="Red"
+                            TextColor="White"
+                            HeightRequest="40"
+                            Clicked="OnDeleteClicked"
+                            CommandParameter="{Binding ID}" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Reîncarcă Datele"
+                Grid.Row="1"
+                Clicked="OnRefreshClicked"
+                Margin="0,10,0,0"/>
+    </Grid>
+
+</ContentPage>

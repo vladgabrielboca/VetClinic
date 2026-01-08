@@ -1,0 +1,62 @@
+﻿@page
+@model VetClinic.Pages.Appointments.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Appointment[0].Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Appointment[0].Diagnosis)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Appointment[0].Pet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Appointment[0].Vet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Appointment[0].Service)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Appointment) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Diagnosis)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pet.Name)
+                <br />
+                <small class="text-muted">(@item.Pet.Owner.FullName)</small>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Vet.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Service.Name)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

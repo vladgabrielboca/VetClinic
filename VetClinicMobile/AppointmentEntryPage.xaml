@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VetClinicMobile.AppointmentEntryPage"
+             Title="Programare Nouă">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <Label Text="Diagnostic:" FontAttributes="Bold"/>
+            <Entry Text="{Binding Diagnosis}" Placeholder="Ex: Consultatie..." />
+
+            <Label Text="Data Programării:" FontAttributes="Bold"/>
+            <DatePicker Date="{Binding Date}" />
+
+            <Label Text="Alege Animalul:" FontAttributes="Bold"/>
+            <Picker x:Name="PetPicker"
+                    Title="Selecteaza un animal"
+                    ItemDisplayBinding="{Binding Name}" />
+
+            <Label Text="ID Medic (Vet):" FontAttributes="Bold"/>
+            <Entry Text="{Binding VetID}" Keyboard="Numeric" Placeholder="Ex: 1" />
+
+            <Label Text="ID Serviciu:" FontAttributes="Bold"/>
+            <Entry Text="{Binding ServiceID}" Keyboard="Numeric" Placeholder="Ex: 1" />
+
+            <Button Text="Salvează"
+                    Clicked="OnSaveClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    Margin="0,20,0,0"/>
+
+            <Button Text="Anulează"
+                    Clicked="OnCancelClicked"
+                    BackgroundColor="Gray"
+                    TextColor="White"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
